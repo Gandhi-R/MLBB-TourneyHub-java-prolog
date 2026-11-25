@@ -1,6 +1,5 @@
 
 import java.util.*;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 public class TournamentManager {
@@ -32,22 +31,22 @@ public class TournamentManager {
         if(!tA.isRosterComplete() || !tB.isRosterComplete()) {
             throw new IllegalArgumentException("Kedua tim wajib memiliki 5 pemain lengkap sebelum bertanding!");
         }
-        match m=new Match(matchId,tA,tB);
-        m.sethResult(scoreA,scoreB);
+        Match m = new Match(matchId, tA, tB);
+        m.sethResult(scoreA, scoreB);
         matches.add(m);
     }
 
     // Stream/Lambda 1: Mengurutkan klasemen dari poin tertinggi
     public List<Team> getLeaderboard() {
         return teams.values().stream()
-                .sorted(Comparator.comparingInt(Team::calculatePoints).reversed())
+                .sorted(Comparator.comparingInt(Team::calculate_points).reversed())
                 .collect(Collectors.toList());
     }
 
     // Stream/Lambda 2: Memfilter tim yang lolos playoff (minimal 6 poin / 2x menang)
     public List<Team> getPlayoffQualifiers() {
         return teams.values().stream()
-                .filter(t -> t.calculatePoints() >= 6)
+                .filter(t -> t.calculate_points() >= 6)
                 .collect(Collectors.toList());
     }
 

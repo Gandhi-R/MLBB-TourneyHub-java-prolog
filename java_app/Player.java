@@ -1,12 +1,17 @@
 
 import java.util.List;
 
-public class Player {
+public class Player extends TournamentEntity {
     private String ign;
+    private String id;
+    private String name;
     private String role;
-    private static final List<String> validRoles = List.of("Tank", "Fighter", "Assassin", "Mage", "Marksman", "Support");
+    private static final List<String> validRoles = List.of("gold", "exp", "mid", "jungle", "roam");
 
-    public Player(String ign, String role) {
+    public Player(String id, String name, String ign, String role) {
+        super(id, name);
+        this.id = id;
+        this.name = name;
         this.ign = ign;
         if (!validRoles.contains(role)) {
             throw new IllegalArgumentException("Invalid player role");

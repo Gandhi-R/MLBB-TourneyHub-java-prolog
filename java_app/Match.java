@@ -1,14 +1,13 @@
-package PROJEK_PEMLAN_MLBB_TourneyHub.java_app;
 
 public class Match {
     private String matchID;
-    private String TeamA;
-    private String TeamB;
+    private Team TeamA;
+    private Team TeamB;
     private int ScoreA;
     private int ScoreB;
     private boolean isCompleted;
 
-    public Match(String matchID, String teamA, String teamB) {
+    public Match(String matchID, Team teamA, Team teamB) {
         if(teamA.getId().equals(teamB.getId())) {
             throw new IllegalArgumentException("Tim tidak bisa bertanding melawan dirinya sendiri");
         }
@@ -22,7 +21,7 @@ public class Match {
 
     public void sethResult(int scoreA, int scoreB) {
         if (isCompleted) {
-            throw new IllegalStateException("Match " + MatchID + " sudah selesai dicatat!");
+            throw new IllegalStateException("Match " + matchID + " sudah selesai dicatat!");
         }
         boolean validWinA=(scoreA==2 && (scoreB==0 || scoreB==1));
         boolean validWinB=(scoreB==2 && (scoreA==0 || scoreA==1));

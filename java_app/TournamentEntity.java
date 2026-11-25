@@ -1,5 +1,5 @@
 
-public class TournamentEntity {
+public abstract class TournamentEntity {
     protected String id;
     protected String name;
 
@@ -14,20 +14,3 @@ public class TournamentEntity {
     public abstract String getSummary();
     
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

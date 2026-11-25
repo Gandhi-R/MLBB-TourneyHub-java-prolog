@@ -1,15 +1,12 @@
 
 import java.util.List;
-
-import javax.swing.Scrollable;
-
 import java.util.ArrayList;
 
-public class Team extends TournamentEntity implements Scrollable {
+public class Team extends TournamentEntity implements Scorable {
     private String wins;
     private String losses;
     private boolean isActive;
-    private List<player> roster;
+    private List<Player> roster;
 
 
     public Team(String id, String name) {
@@ -20,7 +17,7 @@ public class Team extends TournamentEntity implements Scrollable {
         this.roster = new ArrayList<>();
     }
 
-    public void addPlayer(player p) {
+    public void addPlayer(Player p) throws TournamentFullException {
         if (roster.size() >= 5) {
             throw new TournamentFullException("Roster tim " + name + " sudah penuh (maksimal 5 pemain).");
         }
@@ -33,15 +30,15 @@ public class Team extends TournamentEntity implements Scrollable {
     public boolean isRosterComplete() {
         return roster.size() == 5;
     }
-    public getPointBracket(){
+    public String getPointBracket(){
         return calculate_points()>=3 ? "Upper Bracket" : "Lower Bracket";
     }
 
-    publis isActive() {
+    public boolean isActive() {
         return isActive;
     }
 
-    public list<player> getRoster() {
+    public List<Player> getRoster() {
         return roster;
     }
 
@@ -60,7 +57,7 @@ public class Team extends TournamentEntity implements Scrollable {
     @Override
     public String getSummary() {
         return String.format("[Team %s] %s | Poin: %d (%dW-%dL) | Roster: %d/5 | Bracket: %s",
-                id, name, calculatePoints(), wins, losses, roster.size(), getPointBracket().toUpperCase());
+                id, name, calculate_points(), wins, losses, roster.size(), getPointBracket().toUpperCase());
     }
 
 }
