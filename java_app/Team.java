@@ -3,16 +3,16 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class Team extends TournamentEntity implements Scorable {
-    private String wins;
-    private String losses;
+    private int wins;
+    private int losses;
     private boolean isActive;
     private List<Player> roster;
 
 
     public Team(String id, String name) {
         super(id, name);
-        this.wins = "0";
-        this.losses = "0";
+        this.wins = 0;
+        this.losses = 0;
         this.isActive = true;
         this.roster = new ArrayList<>();
     }
@@ -44,15 +44,15 @@ public class Team extends TournamentEntity implements Scorable {
 
     @Override 
     public int calculate_points() {
-        return Integer.parseInt(wins) * win_points;
+        return wins * win_points;
     }  
     @Override  
     public void recordWin() {
-        wins = String.valueOf(Integer.parseInt(wins) + 1);
+        wins++;
     }
     @Override 
     public void recordLoss() {
-        losses = String.valueOf(Integer.parseInt(losses) + 1);
+        losses++;
     }
     @Override
     public String getSummary() {

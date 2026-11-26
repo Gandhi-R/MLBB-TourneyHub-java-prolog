@@ -116,6 +116,8 @@ public class Main {
             // Simulasi match: T001 menang atas T002, T002 menang atas T003
             manager.recordMatch("M01", "T001", "T002", 2, 0);
             manager.recordMatch("M02", "T002", "T003", 2, 1);
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            System.out.println("Seed data gagal " + e.getMessage());
+        }
     }
 }

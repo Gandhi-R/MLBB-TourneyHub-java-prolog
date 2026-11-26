@@ -3,25 +3,23 @@ import java.util.List;
 
 public class Player extends TournamentEntity {
     private String ign;
-    private String id;
-    private String name;
     private String role;
     private static final List<String> validRoles = List.of("gold", "exp", "mid", "jungle", "roam");
 
     public Player(String id, String name, String ign, String role) {
         super(id, name);
-        this.id = id;
-        this.name = name;
-        this.ign = ign;
-        if (!validRoles.contains(role)) {
-            throw new IllegalArgumentException("Invalid player role");
+        String normalizedRole = (role == null) ? "" : role.trim().toLowerCase();
+        if (!validRoles.contains(normalizedRole)) {
+            throw new IllegalArgumentException("Role tidak valid: '" + role + "'. Pilihan: " + validRoles);
         }
-        this.role=role;
-        this.ign=ign;
+        this.role = normalizedRole;
+        this.ign = ign;
     }
+
     public String getIgn() {
         return ign;
     }
+
     public String getRole() {
         return role;
     }

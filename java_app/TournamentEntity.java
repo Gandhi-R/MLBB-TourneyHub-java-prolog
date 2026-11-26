@@ -12,5 +12,4 @@ public abstract class TournamentEntity {
     public String getName(){return name;}
 
     public abstract String getSummary();
-    
 }

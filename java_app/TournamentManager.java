@@ -17,22 +17,27 @@ public class TournamentManager {
         teams.put(team.getId(), team);
     }
 
-    public Team getTeam(String id){
-        Team t=teams.get(id.toUpperCase());
-        if(t==null){
+    public Team getTeam(String id) {
+        Team t = teams.get(id.toUpperCase());
+        if (t == null) {
             throw new NoSuchElementException("Tim dengan ID " + id + " tidak ditemukan.");
         }
         return t;
     }
 
-    public void recordMatch(String matchId,String idA,String idB, int scoreA, int scoreB) {
-        Team tA=getTeam(idA);
-        Team tB=getTeam(idB);
-        if(!tA.isRosterComplete() || !tB.isRosterComplete()) {
+    public void recordMatch(String matchId, String idA, String idB, int scoreA, int scoreB) {
+        Team tA = getTeam(idA);
+        Team tB = getTeam(idB);
+        if (!tA.isRosterComplete() || !tB.isRosterComplete()) {
             throw new IllegalArgumentException("Kedua tim wajib memiliki 5 pemain lengkap sebelum bertanding!");
         }
+        for (Match existing : matches) {
+            if (existing.getMatchId().equals(matchId)) {
+                throw new IllegalArgumentException("Match dengan ID " + matchId + " sudah tercatat.");
+            }
+        }
         Match m = new Match(matchId, tA, tB);
-        m.sethResult(scoreA, scoreB);
+        m.setResult(scoreA, scoreB);
         matches.add(m);
     }
 
@@ -43,14 +48,16 @@ public class TournamentManager {
                 .collect(Collectors.toList());
     }
 
-    // Stream/Lambda 2: Memfilter tim yang lolos playoff (minimal 6 poin / 2x menang)
+    // Stream/Lambda 2: Memfilter tim yang lolos playoff (minimal 6 poin / 2x
+    // menang)
     public List<Team> getPlayoffQualifiers() {
         return teams.values().stream()
                 .filter(t -> t.calculate_points() >= 6)
                 .collect(Collectors.toList());
     }
 
-    // Polymorphism demo: Menggabungkan Team dan Player dalam satu List<TournamentEntity>
+    // Polymorphism demo: Menggabungkan Team dan Player dalam satu
+    // List<TournamentEntity>
     public void printAllEntitiesSummary() {
         List<TournamentEntity> entities = new ArrayList<>();
         for (Team t : teams.values()) {
@@ -70,7 +77,8 @@ public class TournamentManager {
             if (t.isRosterComplete()) {
                 sb.append(String.format("roster_complete(%s).\n", pId));
             }
-            sb.append(String.format("point_bracket(%s, %s).\n", pId, t.getPointBracket()));
+            String bracket = t.getPointBracket().startsWith("Upper") ? "high" : "low";
+            sb.append(String.format("bracket(%s, %s).\n", pId, bracket));
         }
         sb.append("\n");
         for (Match m : matches) {
@@ -83,5 +91,3 @@ public class TournamentManager {
         return sb.toString();
     }
 }
-    
-

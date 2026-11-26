@@ -19,7 +19,7 @@ public class Match {
         this.isCompleted = false;
     }
 
-    public void sethResult(int scoreA, int scoreB) {
+    public void setResult(int scoreA, int scoreB) {
         if (isCompleted) {
             throw new IllegalStateException("Match " + matchID + " sudah selesai dicatat!");
         }
@@ -51,6 +51,6 @@ public class Match {
     }
 
     public boolean isCompleted(){return isCompleted;}
-    public String getmatchId(){return matchID;}
+    public String getMatchId(){return matchID;}
     
 }
